@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NusaBite - Indonesian Restaurant</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Satisfy&family=Shadows+Into+Light&family=Rye&family=Dancing+Script:wght@400;500;600;700&family=Lora:wght@400;500;600&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- CSS File -->
+    <link rel="stylesheet" href="codeStitchCssFinal.css">
+</head>
+<body>
+    <!-- NAVIGATION -->
+    <header id="cs-navigation">
+        <div class="cs-container">
+            <a href="#hero-998" class="cs-logo">
+                <span class="cs-logo-name">NusaBite</span>
+            </a>
+            
+            <nav class="cs-nav">
+                <ul class="cs-ul">
+                    <li><a href="#hero-998" class="cs-li-link">What's On</a></li>
+                    <li><a href="#section-2" class="cs-li-link">About</a></li>
+                    <li><a href="#section-4" class="cs-li-link">Vouchers</a></li>
+                    <li><a href="#section-5" class="cs-li-link">Gallery</a></li>
+                    <li><a href="#section-5" class="cs-li-link">FAQs</a></li>
+                </ul>
+                <a href="#contact-1184" class="cs-nav-button">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO SECTION -->
+        <!-- Reference: https://www.w3schools.com/howto/howto_js_slideshow.asp -->
+        <section id="hero-998">
+            <div class="cs-content">
+                <h1 class="cs-logo-text">NusaBite</h1>
+                <h2 class="cs-subtitle">"A Journey Through Indonesia's Rich and Diverse Culinary Traditions"</h2>
+                <a href="#contact-1184" class="cs-button-solid">
+                    <b>Reservation</b>
+                </a>
+            </div>
+            
+            <!-- Background Image Slideshow -->
+            <div class="slideshow-container">
+                <div class="mySlides fade">
+                    <picture class="cs-background">
+                        <img src="images/homepage1.png" alt="background">
+                    </picture>
+                </div>
+                <div class="mySlides fade">
+                    <picture class="cs-background">
+                        <img src="images/homepage2.jpg" alt="background">
+                    </picture>
+                </div>
+                <div class="mySlides fade">
+                    <picture class="cs-background">
+                        <img src="images/homepage3.avif" alt="background">
+                    </picture>
+                </div>
+                
+                <!-- Navigation arrows -->
+                <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+                <a class="next" onclick="plusSlides(1)">&#10095;</a>
+            </div>
+            
+            <!-- Dots/indicators -->
+            <div class="dots-container">
+                <span class="dot" onclick="currentSlide(1)"></span>
+                <span class="dot" onclick="currentSlide(2)"></span>
+                <span class="dot" onclick="currentSlide(3)"></span>
+            </div>
+            
+            <!-- Splatter -->
+            <img class="cs-graphic" 
+                 src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Images/Graphics/white-splatter2.svg" 
+                 alt="">
+        </section>
+
+        <!-- SECTION 2 - WELCOME -->
+        <div id="section-2" class="gray-textured-section">
+            <section id="services-285">
+                <div class="cs-container">
+                    <div class="cs-content">
+                        <h2 class="cs-title">"Bem-Vindo A NusaBite"</h2>
+                        <p class="cs-text">
+                            Inspired by a love of Indonesian street food, bold spices, warm kitchens, and a lively sharing culture, our menu follows the time-honored tradition of enjoying authentic Indonesian cuisine together, where every dish is made to be shared, savored, and enjoyed with family and friends.
+                        </p>
+                    </div>
+                    <a href="#" class="cs-button-solid">View Our Menu</a>
+                </div>
+            </section>
+        </div>
+
+        <!-- SECTION 3 - MEET THE TEAM -->
+        <section id="meet-us-1021">
+            <div class="cs-container">
+                <div class="cs-content">
+                    <img class="cs-graphic" aria-hidden="true" loading="lazy" decoding="async" src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Icons/Ornament.svg" alt="chef" width="456" height="31">
+                    <h2 class="cs-title">Meet Our Team</h2>
+                    <p class="cs-text">
+                        "Behind every unforgettable dish is a team driven by passion, precision, and love for authentic Indonesian flavors. Our chefs blend tradition with creativity, crafting each plate as a celebration of heritage, artistry, and exceptional taste."
+                    </p>
+                </div>
+                <ul class="cs-card-group">
+                    <li class="cs-item">
+                        <picture class="cs-picture">
+                            <img loading="lazy" decoding="async" src="images/Chef1.png" alt="chef" width="305" height="335">
+                        </picture>
+                        <div class="cs-info">
+                            <span class="cs-name">Chef Malik</span>
+                            <span class="cs-job">Head Chef</span>
+                        </div>
+                    </li>
+                    <li class="cs-item">
+                        <picture class="cs-picture">
+                            <img loading="lazy" decoding="async" src="images/Chef2.png" alt="chef" width="305" height="335">
+                        </picture>
+                        <div class="cs-info">
+                            <span class="cs-name">Chef Vienna</span>
+                            <span class="cs-job">Head Chef</span>
+                        </div>
+                    </li>
+                    <li class="cs-item">
+                        <picture class="cs-picture">
+                            <img loading="lazy" decoding="async" src="images/Chef3.png" alt="chef" width="305" height="335">
+                        </picture>
+                        <div class="cs-info">
+                            <span class="cs-name">Chef Michael</span>
+                            <span class="cs-job">Head Chef</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- SECTION 4 - TRADITIONAL COOKING -->
+        <div id="section-4" class="gray-textured-section">
+            <section id="services-285-1">
+                <div class="cs-container">
+                    <div class="cs-content">
+                        <h2 class="cs-title">Traditional Indonesian Cooking</h2>
+                        <p class="cs-text">
+                            Inspired by time-honoured Indonesian kitchens, our cooking is rooted in slow-simmered spices, open-flame techniques, and deeply aromatic herbs.
+                        </p>
+                        <p class="cs-text">
+                            While we're known for our signature Indonesian classics, our menu celebrates share-style favourites with generous portions and layered spices.
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- SECTION 5 - TESTIMONY -->
+        <div id="section-5" class="testimony-section">
+            <section id="reviews-1537">
+                <div class="cs-container">
+                    <div class="cs-content">
+                        <h2 class="cs-title">In The Press</h2>
+                    </div>
+                    <ul class="cs-card-group">
+                        <li class="cs-item">
+                            <p class="cs-review">
+                                "Hands down the best Indonesian food I've had – the flavours were deep and comforting." - Robert L.
+                            </p>
+                        </li>
+                        <li class="cs-item">
+                            <p class="cs-review">
+                                "Absolutely unforgettable. From the rich, aromatic curries to the perfectly cooked rice." - John Doe
+                            </p>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+
+        <!-- SECTION 6 - CONTACT -->
+       <section id="contact-1184" class="cinematic-bg">
+ <div class="cinematic-content"></div>
+    <div class="appointment-form">
+        <h2 class="appointment-title">Make An Appointment</h2>
+                <form class="cs-form" id="cs-form-1184">
+                    <label class="cs-label">
+                        Name
+                        <input class="cs-input" required type="text" name="name" placeholder="Name">
+                    </label>
+
+                    <label class="cs-label">
+                        Date and Time
+                        <input class="cs-input" required type="datetime-local" name="datetime">
+                    </label>
+
+                    <label class="cs-label">
+                        Email
+                        <input class="cs-input" required type="email" name="email" placeholder="Email">
+                    </label>
+
+                    <label class="cs-label">
+                        Phone
+                        <input class="cs-input" required type="tel" name="phone" placeholder="Phone">
+                    </label>
+
+                    <button class="cs-submit" type="submit">
+                        Submit Appointment
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer id="footer-1390">
+        <div class="cs-container footer-grid">
+            <!-- Brand -->
+            <div class="footer-brand">
+                <h2 class="footer-logo">NusaBite</h2>
+                <p>
+                    A journey through Indonesia's rich culinary traditions.  
+                    Authentic flavours, bold spices, unforgettable experiences.
+                </p>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-links">
+                <h3>Site Links</h3>
+                <ul>
+                    <li><a href="#hero-998">Home</a></li>
+                    <li><a href="#meet-us-1021">About</a></li>
+                    <li><a href="#section-2">Menu</a></li>
+                    <li><a href="#section-5">Testimony</a></li>
+                    <li><a href="#contact-1184">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact -->
+            <div class="footer-contact">
+                <h3>Contact</h3>
+                <p>📍 Jakarta, Indonesia</p>
+                <p>📞 +62 812 3456 7890</p>
+                <p>✉️ hello@nusabite.com</p>
+            </div>
+
+            <!-- Social -->
+            <div class="footer-social">
+                <h3>Follow Us</h3>
+                <div class="social-icons">
+                    <a href="#"><img src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Icons/facebook-ba.svg" alt="Facebook"></a>
+                    <a href="#"><img src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Icons/instagram-ba.svg" alt="Instagram"></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 NusaBite. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- SUCCESS MODAL POPUP -->
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <h2>✓ Appointment Submitted!</h2>
+            <p>Thank you for your reservation. We'll contact you soon to confirm your appointment.</p>
+            <button class="close-btn" onclick="closeModal()">Close</button>
+        </div>
+    </div>
+
+    <!-- JavaScript File -->
+    <script src="webFunction.js"></script>
+</body>
+</html>

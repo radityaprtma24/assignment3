@@ -1,0 +1,1016 @@
+/* ===== RESET & BASE ===== */
+body {
+  margin: 0; /* Optional: Resets default browser margin */
+  /* padding-top: 100px; Add padding equal to the header's height */
+}
+
+header {
+  position: fixed; /* Keeps the header fixed at the top */
+  top: 0;
+  width: 100%;
+  height: 100px; /* Define a specific height for the header */
+  /* Add other styles like background-color, z-index, etc. */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #ff6b6b;
+    --nusabite-red: #D32F2F;
+    --outline-green: #5a7a2f;
+    --olive-green: #6b7c3a;
+    --headerColor: #1a1a1a;
+    --bodyTextColor: #4e4e4e;
+    --sectionPadding: 4rem 1rem;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: var(--bodyTextColor);
+    line-height: 1.6;
+}
+
+/* ===== NAVIGATION ===== */
+#cs-navigation {
+    width: 100%;
+    background-color: #000;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10000;
+    padding: 0.8rem 2rem;
+}
+
+#cs-navigation .cs-container {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#cs-navigation .cs-logo {
+    text-decoration: none;
+}
+
+#cs-navigation .cs-logo-name {
+    font-family: 'Satisfy', cursive;
+    color: var(--nusabite-red);
+    font-size: 2.2rem;
+    font-weight: 400;
+    transition: all 0.3s;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+}
+
+#cs-navigation .cs-logo:hover .cs-logo-name {
+    color: #E53935;
+}
+
+#cs-navigation .cs-nav {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+#cs-navigation .cs-ul {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+}
+
+#cs-navigation .cs-li-link {
+    font-family: 'Shadows Into Light', cursive;
+    color: white;
+    text-decoration: none;
+    font-size: 1.1rem;
+    position: relative;
+    padding: 0.5rem 0;
+    transition: color 0.3s;
+}
+
+#cs-navigation .cs-li-link:hover {
+    color: var(--primary);
+}
+
+#cs-navigation .cs-li-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--primary);
+    transition: width 0.3s;
+}
+
+#cs-navigation .cs-li-link:hover::after {
+    width: 100%;
+}
+
+#cs-navigation .cs-nav-button {
+    font-family: 'Shadows Into Light', cursive;
+    background-color: transparent;
+    color: white;
+    border: 2px solid white;
+    padding: 0.6rem 1.5rem;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: all 0.3s;
+}
+
+#cs-navigation .cs-nav-button:hover {
+    background-color: white;
+    color: black;
+}
+
+/* ===== HERO SECTION ===== */
+/* Reference: https://www.w3schools.com/howto/howto_js_slideshow.asp */
+#hero-998 {
+    position: relative;   /* WAJIB */
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 80px;
+}
+
+
+.slideshow-container { z-index: 0; }
+.slideshow-container::before { z-index: 1; }
+#hero-998 .cs-content { z-index: 2; }
+.prev, .next, .dots-container { z-index: 3; }
+
+.slideshow-container {
+    position: absolute;
+    inset: 0;              /* sama dengan top:0; right:0; bottom:0; left:0 */
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0;
+}
+
+
+.mySlides {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.mySlides img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.mySlides picture.cs-background {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.mySlides picture.cs-background img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.05);
+    animation: slowZoom 20s ease-in-out infinite alternate;
+}
+
+@keyframes slowZoom {
+    from { transform: scale(1.05); }
+    to { transform: scale(1.15); }
+}
+
+.slideshow-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 1;
+}
+
+.prev, .next {
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    width: auto;
+    margin-top: -22px;
+    padding: 16px;
+    color: white;
+    font-weight: bold;
+    font-size: 24px;
+    transition: 0.6s ease;
+    border-radius: 0 3px 3px 0;
+    user-select: none;
+    background-color: rgba(0,0,0,0.3);
+    z-index: 10;
+}
+
+.next {
+    right: 0;
+    border-radius: 3px 0 0 3px;
+}
+
+.prev:hover, .next:hover {
+    background-color: rgba(0,0,0,0.6);
+}
+
+.dots-container {
+    position: absolute;
+    bottom: 20px;
+    width: 100%;
+    text-align: center;
+    z-index: 10;
+}
+
+.dot {
+    cursor: pointer;
+    height: 15px;
+    width: 15px;
+    margin: 0 5px;
+    background-color: rgba(255,255,255,0.5);
+    border-radius: 50%;
+    display: inline-block;
+    transition: background-color 0.6s ease;
+    border: 2px solid white;
+}
+
+.active, .dot:hover {
+    background-color: white;
+}
+
+.fade {
+    animation: fade 1.5s;
+}
+
+@keyframes fade {
+    from { opacity: .4; }
+    to { opacity: 1; }
+}
+
+#hero-998 .cs-content {
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+#hero-998 .cs-logo-text {
+    font-family: 'Satisfy', cursive;
+    color: var(--nusabite-red);
+    font-size: 6rem;
+    font-weight: 400;
+    margin-bottom: 1rem;
+    text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.4);
+}
+
+#hero-998 .cs-subtitle {
+    font-family: 'Lora', serif;
+    color: white;
+    font-size: 1.5rem;
+    font-weight: 400;
+    font-style: italic;
+    letter-spacing: 1px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+    margin-bottom: 2rem;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#hero-998 .cs-button-solid {
+    font-family: 'Dancing Script', cursive;
+    font-weight: 600;
+    display: inline-block;
+    padding: 1rem 3rem;
+    color: white;
+    border: 2px solid white;
+    border-radius: 50px;
+    text-decoration: none;
+    font-size: 1.3rem;
+    transition: all 0.3s;
+    margin-top: 2rem;
+}
+
+#hero-998 .cs-button-solid:hover {
+    background-color: white;
+    color: black;
+}
+
+.cs-graphic {
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: auto;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* ===== SECTION 2 - WELCOME ===== */
+/* Reference: https://www.w3schools.com/css/css_background.asp */
+.gray-textured-section {
+    background-image: url("images/download.png");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+#services-285 {
+    padding: var(--sectionPadding);
+    text-align: center;
+}
+
+#services-285 .cs-container {
+    width: 100%;
+    max-width: 80rem;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(3rem, 6vw, 4rem);
+}
+
+#services-285 .cs-title {
+    font-family: 'Dancing Script', cursive;
+    font-weight: 700;
+    font-size: 4rem;
+    color: #2a2a2a;
+    letter-spacing: 2px;
+    margin-bottom: 2rem;
+
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.25);
+}
+
+#services-285 .cs-text {
+    font-family: 'Lora', serif;
+    max-width: 800px;
+    margin: 0 auto 2rem;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--bodyTextColor);
+    font-style: italic;
+}
+
+#services-285 .cs-button-solid {
+    font-family: 'Lora', serif;
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    display: inline-block;
+    padding: 1.2rem 3rem;
+    background-color: transparent;
+    color: var(--olive-green);
+    text-decoration: none;
+    border: 2px solid var(--olive-green);
+    border-radius: 5px;
+    transition: all 0.3s;
+}
+
+#services-285 .cs-button-solid:hover {
+    background-color: var(--olive-green);
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* ===== SECTION 3 - MEET THE TEAM ===== */
+/* Reference: https://www.w3schools.com/cssref/pr_background-attachment.asp */
+#meet-us-1021 {
+    padding: var(--sectionPadding);
+    position: relative;
+    background-image: url("images/section3wpp.avif");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+#meet-us-1021::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 1;
+}
+
+#meet-us-1021 .cs-container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 80rem;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(3rem, 6vw, 4rem);
+}
+
+#meet-us-1021 .cs-content {
+    text-align: center;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#meet-us-1021 .cs-graphic {
+    width: 100%;
+    max-width: 26.82rem;
+    margin: 0 0 1rem 0;
+}
+
+#meet-us-1021 .cs-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3.8rem;
+    color: #ffffff;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+    text-shadow: 3px 3px 10px rgba(0,0,0,0.6);
+}
+
+#meet-us-1021 .cs-text {
+    font-family: 'Lora', serif;
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.85);
+    max-width: 600px;
+    line-height: 1.8;
+}
+
+#meet-us-1021 .cs-card-group {
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: clamp(1rem, 2vw, 1.25rem);
+}
+
+#meet-us-1021 .cs-item {
+    list-style: none;
+    width: 100%;
+    max-width: 25.81rem;
+    position: relative;
+}
+
+#meet-us-1021 .cs-item:hover .cs-picture {
+    background-color: #000;
+}
+
+#meet-us-1021 .cs-item:hover .cs-picture img {
+    transform: scale(1.1);
+    opacity: 0.6;
+}
+
+#meet-us-1021 .cs-picture {
+    width: 100%;
+    height: clamp(15.375rem, 40vw, 32.25rem);
+    overflow: hidden;
+    display: block;
+    position: relative;
+    transition: background-color 0.3s;
+}
+
+#meet-us-1021 .cs-picture img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    object-position: top;
+    transition: transform 0.6s, opacity 0.3s;
+}
+
+#meet-us-1021 .cs-info {
+    width: 85.5%;
+    padding: clamp(1rem, 2vw, 1.5rem);
+    margin: -3.75rem auto 0;
+    background-color: #1a1a1a;
+    border-top: 3px solid #d4af37;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    position: relative;
+    z-index: 10;
+}
+
+#meet-us-1021 .cs-name {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.6rem;
+    color: #ffffff;
+    letter-spacing: 1px;
+}
+
+#meet-us-1021 .cs-job {
+    font-family: 'Lora', serif;
+    font-size: 0.9rem;
+    color: #d4af37;
+    letter-spacing: 1px;
+}
+
+/* ===== SECTION 4 - TRADITIONAL COOKING ===== */
+#services-285-1 {
+    padding: var(--sectionPadding);
+    text-align: center;
+}
+
+#services-285-1 .cs-container {
+    width: 100%;
+    max-width: 80rem;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(3rem, 6vw, 4rem);
+}
+
+#services-285-1 .cs-title {
+    font-family: 'Dancing Script', cursive;
+    font-weight: 700;
+    font-size: 4rem;
+    color: #2a2a2a;
+    letter-spacing: 2px;
+    margin-bottom: 2rem;
+
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.25);
+}
+
+#services-285-1 .cs-text {
+    font-family: 'Lora', serif;
+    max-width: 800px;
+    margin: 0 auto 2rem;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--bodyTextColor);
+    font-style: italic;
+}
+
+#services-285-1 .cs-button-solid {
+    font-family: 'Lora', serif;
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    display: inline-block;
+    padding: 1.2rem 3rem;
+    background-color: transparent;
+    color: var(--olive-green);
+    text-decoration: none;
+    border: 2px solid var(--olive-green);
+    border-radius: 5px;
+    transition: all 0.3s;
+}
+
+#services-285-1 .cs-button-solid:hover {
+    background-color: var(--olive-green);
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* ===== SECTION 5 - REVIEWS ===== */
+/* Reference: https://www.w3schools.com/css/css_pseudo_elements.asp */
+.testimony-section {
+    position: relative;
+    background-image: url("images/section5.avif");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    padding: 6rem 1rem;
+}
+
+.testimony-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    z-index: 0;
+}
+
+#reviews-1537 {
+    position: relative;
+    z-index: 2;
+    padding: var(--sectionPadding);
+}
+
+#reviews-1537 .cs-container {
+    width: 100%;
+    max-width: 80rem;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(3rem, 6vw, 4rem);
+}
+
+#reviews-1537 .cs-content {
+    text-align: center;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#reviews-1537 .cs-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 4rem;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 0 rgba(0,0,0,0.7), 4px 4px 0 rgba(0,0,0,0.5), 8px 8px 15px rgba(0,0,0,0.6);
+    margin-bottom: 2rem;
+}
+
+#reviews-1537 .cs-card-group {
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    flex-direction: row;
+    gap: 2rem;
+    list-style: none;
+}
+
+#reviews-1537 .cs-item {
+    width: 100%;
+    max-width: 500px;
+    display: flex;
+    flex-direction: column;
+}
+
+#reviews-1537 .cs-review {
+    font-family: 'Lora', serif;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    padding: 2rem;
+    min-height: 220px;
+    color: var(--bodyTextColor);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 12px;
+    font-style: italic;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+}
+
+/* ===== SECTION 6 - CONTACT ===== */
+/* Reference: https://www.w3schools.com/css/css_boxmodel.asp */
+#contact-1184 {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: url("images/section6.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+}
+
+#contact-1184::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    z-index: 1;
+}
+
+.appointment-form {
+    position: relative;
+    z-index: 2;
+    background: rgba(250, 246, 240, 0.96);
+    backdrop-filter: blur(10px);
+    border-radius: 28px;
+    padding: 2.5rem 2rem;
+    width: 100%;
+    max-width: 530px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+}
+
+.appointment-title {
+    font-family: "Rye", serif;
+    font-weight: 600;
+    font-size: 1.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-align: center;
+    color: #1c1c1c;
+    margin-bottom: 2rem;
+}
+
+.cs-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.cs-label {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 1rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #2b2b2b;
+    font-weight: 500;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.cs-input {
+    font-size: 1rem;
+    padding: 1rem;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    transition: all 0.3s;
+}
+
+.cs-input:focus {
+    outline: none;
+    border-color: #b89b5e;
+    box-shadow: 0 0 0 2px rgba(184,155,94,0.15);
+}
+
+.cs-submit {
+    margin-top: 1rem;
+    width: 100%;
+    padding: 13px;
+    border-radius: 50px;
+    border: 1px solid #7d6234;
+    background: linear-gradient(135deg, #c7a25a, #8f6f3e);
+    color: #fff;
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    transition: all 0.3s;
+}
+
+.cs-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+}
+
+/* ===== MODAL ===== */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 20000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    animation: fadeIn 0.3s;
+}
+
+.modal-content {
+    background-color: white;
+    margin: 15% auto;
+    padding: 2rem;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    animation: slideDown 0.3s;
+}
+
+.modal-content h2 {
+    color: var(--primary);
+    margin-bottom: 1rem;
+}
+
+.modal-content p {
+    margin-bottom: 1.5rem;
+}
+
+.close-btn {
+    background-color: #000;
+    color: white;
+    border: none;
+    padding: 0.8rem 2rem;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.close-btn:hover {
+    background-color: var(--primary);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideDown {
+    from { transform: translateY(-50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* ===== FOOTER ===== */
+#footer-1390 {
+    background: #0f0f0f;
+    color: #bababa;
+    padding: 4rem 1rem 2rem;
+    font-family: 'Lora', serif;
+}
+
+.footer-grid {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2.5rem;
+}
+
+.footer-logo {
+    font-family: 'Satisfy', cursive;
+    font-size: 2.8rem;
+    color: var(--nusabite-red);
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.4);
+    margin-bottom: 1rem;
+}
+
+.footer-brand p {
+    line-height: 1.7;
+    font-size: 0.95rem;
+}
+
+#footer-1390 h3 {
+    font-family: 'Rye', serif;
+    font-size: 1.2rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #ffffff;
+    margin-bottom: 1.2rem;
+    text-shadow: 1px 1px 0 rgba(0,0,0,0.6), 2px 2px 6px rgba(0,0,0,0.8);
+}
+
+.footer-links ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links li {
+    margin-bottom: 0.5rem;
+}
+
+.footer-links a {
+    text-decoration: none;
+    color: #bababa;
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    color: var(--primary);
+}
+
+.footer-contact p {
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+}
+
+.social-icons {
+    display: flex;
+    gap: 1rem;
+}
+
+.social-icons a {
+    width: 40px;
+    height: 40px;
+    background: #222;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+}
+
+.social-icons a:hover {
+    background: var(--primary);
+}
+
+.social-icons img {
+    width: 18px;
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 3rem;
+    padding-top: 1rem;
+    border-top: 1px solid #333;
+    font-size: 0.85rem;
+    color: #777;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (min-width: 768px) {
+    #meet-us-1021 .cs-card-group {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+    }
+
+    #meet-us-1021 .cs-item {
+        grid-column: span 4;
+    }
+}
+
+@media (max-width: 900px) {
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+        text-align: center;
+    }
+
+    .social-icons {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 768px) {
+    #cs-navigation .cs-nav {
+        display: none;
+    }
+
+    #cs-navigation .cs-logo-name {
+        font-size: 1.8rem;
+        -webkit-text-stroke: 2px var(--outline-green);
+    }
+
+    #hero-998 .cs-logo-text {
+        font-size: 4rem;
+        -webkit-text-stroke: 3px var(--outline-green);
+    }
+
+    #hero-998 .cs-subtitle {
+        font-size: 1.2rem;
+    }
+
+    #services-285 .cs-title {
+        font-size: 2.5rem;
+        -webkit-text-stroke: 2px var(--outline-green);
+    }
+
+    #reviews-1537 .cs-card-group {
+        flex-direction: column;
+    }
+
+    #meet-us-1021 .cs-card-group {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+    }
+
+    #meet-us-1021 .cs-item {
+        grid-column: span 12;
+    }
+}
+
+@media (max-width: 500px) {
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* === GLOBAL CINEMATIC IMAGE SYSTEM === */
+.cinematic-bg {
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* Dark cinematic overlay */
+.cinematic-bg::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 1;
+}
+
+/* Make content appear above overlay */
+.cinematic-content {
+    position: relative;
+    z-index: 2;
+}
